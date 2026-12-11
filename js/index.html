@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Drag and Drop v1</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: #f4f6f8;
+      font-family: Arial, sans-serif;
+    }
+    .draggable {
+      position: absolute;
+      width: 120px;
+      height: 120px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+      font-weight: bold;
+      cursor: grab;
+      user-select: none;
+    }
+    .draggable:active {
+      cursor: grabbing;
+    }
+    #obj1 { top: 80px; left: 80px; background: #e74c3c; }
+    #obj2 { top: 120px; left: 260px; background: #2ecc71; }
+    #obj3 { top: 220px; left: 160px; background: #3498db; }
+  </style>
+</head>
+<body>
+  <div id="obj1" class="draggable">Об'єкт 1</div>
+  <div id="obj2" class="draggable">Об'єкт 2</div>
+  <div id="obj3" class="draggable">Об'єкт 3</div>
+
+  <script>
+    const items = document.querySelectorAll('.draggable');
+    let activeEl = null;
+    let offsetX = 0;
+    let offsetY = 0;
+
+    items.forEach((el) => {
+      el.addEventListener('mousedown', (e) => {
+        activeEl = el;
+        const rect = el.getBoundingClientRect();
+        offsetX = e.clientX - rect.left;
+        offsetY = e.clientY - rect.top;
+      });
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!activeEl) return;
+      activeEl.style.left = `${e.clientX - offsetX}px`;
+      activeEl.style.top = `${e.clientY - offsetY}px`;
+    });
+
+    document.addEventListener('mouseup', () => {
+      activeEl = null;
+    });
+  </script>
+</body>
+</html>

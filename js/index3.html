@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <title>Drag and Drop v3 - Bounds & Z-Index</title>
+  <style>
+    body {
+      margin: 0;
+      height: 100vh;
+      overflow: hidden;
+      background: #eef1f5;
+      font-family: Arial, sans-serif;
+    }
+    .draggable {
+      position: absolute;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #111;
+      font-weight: bold;
+      cursor: grab;
+      user-select: none;
+    }
+    .draggable:active {
+      cursor: grabbing;
+    }
+    #square {
+      top: 90px;
+      left: 90px;
+      width: 130px;
+      height: 130px;
+      background-color: rgba(255, 59, 48, 0.55);
+      border: 2px solid rgba(255, 59, 48, 0.9);
+    }
+    #circle {
+      top: 130px;
+      left: 270px;
+      width: 140px;
+      height: 140px;
+      border-radius: 50%;
+      background-color: rgba(52, 199, 89, 0.55);
+      border: 2px solid rgba(52, 199, 89, 0.9);
+    }
+    #pill {
+      top: 250px;
+      left: 170px;
+      width: 180px;
+      height: 95px;
+      border-radius: 28px;
+      background-color: rgba(0, 122, 255, 0.55);
+      border: 2px solid rgba(0, 122, 255, 0.9);
+    }
+  </style>
+</head>
+<body>
+  <div id="square" class="draggable">Квадрат</div>
+  <div id="circle" class="draggable">Коло</div>
+  <div id="pill" class="draggable">Овал</div>
+
+  <script>
+    const draggables = document.querySelectorAll('.draggable');
+    let current = null;
+    let dx = 0;
+    let dy = 0;
+    let topZ = 10;
+
+    draggables.forEach((item) => {
+      item.addEventListener('mousedown', (e) => {
+        current = item;
+        topZ += 1;
+        current.style.zIndex = topZ;
+
+        const rect = item.getBoundingClientRect();
+        dx = e.clientX - rect.left;
+        dy = e.clientY - rect.top;
+      });
+    });
+
+    document.addEventListener('mousemove', (e) => {
+      if (!current) return;
+      const maxX = window.innerWidth - current.offsetWidth;
+      const maxY = window.innerHeight - current.offsetHeight;
+
+      const nextX = Math.max(0, Math.min(e.clientX - dx, maxX));
+      const nextY = Math.max(0, Math.min(e.clientY - dy, maxY));
+
+      current.style.left = `${nextX}px`;
+      current.style.top = `${nextY}px`;
+    });
+
+    document.addEventListener('mouseup', () => {
+      current = null;
+    });
+  </script>
+</body>
+</html>
